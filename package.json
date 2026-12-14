@@ -10,6 +10,8 @@
   "files": [
     "dist",
     "README.md",
+    "PROPS-GUIDE.md",
+    "COMPONENT-CATALOG.md",
     "CONTRIBUTING.md",
     "LICENSE"
   ],
@@ -19,6 +21,7 @@
   "scripts": {
     "build": "tsc -p src/tsconfig.json",
     "dev": "tsx src/cli.ts",
+    "docs:catalog": "node scripts/generate-component-catalog.mjs",
     "prepublishOnly": "npm run build",
     "clean": "rimraf dist"
   },

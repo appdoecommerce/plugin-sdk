@@ -8,3 +8,8 @@ plugins
 themes
 plugin-server
 MANIFEST-EXAMPLES.md
+
+# Arquivos de ambiente e copias (mantem apenas o exemplo)
+.env*
+!.env.example
+*.mgu
