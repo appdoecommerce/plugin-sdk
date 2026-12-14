@@ -70,21 +70,21 @@ appecom plugin:build
 
 ### Resumo Rápido
 
-| Comando | Descrição |
-|---------|-----------|
-| `appecom prepare` | Inicializa ambiente (cria .env e plugins/) |
-| `appecom plugin:create <name>` | Cria novo plugin e registra no sistema |
-| `appecom plugin:delete <name>` | Deleta plugin do sistema e arquivos locais |
-| `appecom plugin:build [plugin]` | Compila plugin(s) para produção |
-| `appecom plugin:preview <plugin>` | Abre preview no browser |
-| `appecom plugin:deploy <plugin>` | Deploy para o sistema (use --force para sobrescrever) |
-| `appecom scheme:generate <plugin>` | Gera schema.json do props.ts |
-| `appecom scheme:download <plugin>` | Baixa schema do sistema |
-| `appecom scheme:upload <plugin>` | Envia schema para sistema |
-| `appecom theme:create <name>` | Cria a estrutura inicial de um tema |
-| `appecom theme:build <theme>` | Gera os artefatos versionados de um tema |
-| `appecom theme:publish <theme>` | Publica uma versão do tema no dashboard |
-| `appecom watch` | Auto-rebuild ao detectar mudanças |
+| Comando                            | Descrição                                             |
+| ---------------------------------- | ----------------------------------------------------- |
+| `appecom prepare`                  | Inicializa ambiente (cria .env e plugins/)            |
+| `appecom plugin:create <name>`     | Cria novo plugin e registra no sistema                |
+| `appecom plugin:delete <name>`     | Deleta plugin do sistema e arquivos locais            |
+| `appecom plugin:build [plugin]`    | Compila plugin(s) para produção                       |
+| `appecom plugin:preview <plugin>`  | Abre preview no browser                               |
+| `appecom plugin:deploy <plugin>`   | Deploy para o sistema (use --force para sobrescrever) |
+| `appecom scheme:generate <plugin>` | Gera schema.json do props.ts                          |
+| `appecom scheme:download <plugin>` | Baixa schema do sistema                               |
+| `appecom scheme:upload <plugin>`   | Envia schema para sistema                             |
+| `appecom theme:create <name>`      | Cria a estrutura inicial de um tema                   |
+| `appecom theme:build <theme>`      | Gera os artefatos versionados de um tema              |
+| `appecom theme:publish <theme>`    | Publica uma versão do tema no dashboard               |
+| `appecom watch`                    | Auto-rebuild ao detectar mudanças                     |
 
 ---
 
@@ -128,6 +128,17 @@ de `props.ts`.
 - O `clean-scheme.json` precisa conter `settings`, `globals` e `pages` na raiz.
 - Não inclua `store`: a API vai compor os dados da loja a partir da integração ativa.
 
+O editor é gerado pelo schema e aceita metadados opcionais no JSDoc do `props.ts`:
+
+- `@uiWidget component-manager`: permite adicionar e remover componentes declarados.
+- `@uiWidget variants` com `@uiSelector caminho.do.campo`: mostra somente a variante selecionada.
+- `@uiHidden true`: oculta campos internos do editor.
+- `@uiOrder 10`: controla a ordem de seções e propriedades.
+- `@uiItemTitle campo`: em listas, escolhe o campo do item usado como título no painel (padrão: detecção automática). Detalhes no `PROPS-GUIDE.md`.
+
+Configurações que precisam sobreviver a atualizações devem possuir um valor padrão no
+`clean-scheme.json`, mesmo quando começam desativadas.
+
 #### `appecom theme:publish <nome>`
 
 Executa o build, cria ou resolve o tema pelo `type` e faz upsert da versão no dashboard. O envio
@@ -143,15 +154,18 @@ Para publicar uma nova versão, atualize `version` em `themes/<nome>/manifest.js
 Prepara o ambiente de desenvolvimento criando a estrutura inicial do projeto.
 
 **Exemplo:**
+
 ```bash
 appecom prepare
 ```
 
 **Isso cria:**
+
 - `plugins/` - Diretório para seus plugins
 - `.env` - Arquivo de configuração com variáveis de ambiente
 
 **Após executar, edite o arquivo `.env` e preencha:**
+
 - `APPECOM_STOREID` - ID da sua loja
 - `APPECOM_SECRET` - Chave secreta da API
 
@@ -160,19 +174,23 @@ appecom prepare
 Cria um novo plugin com estrutura completa e registra no sistema.
 
 **Exemplo básico:**
+
 ```bash
 appecom plugin:create youtube-embed
 ```
 
 **Com nome customizado:**
+
 ```bash
 appecom plugin:create youtube-embed --name "YouTube Video Embed"
 ```
 
 **Opções:**
+
 - `-n, --name <displayName>` - Nome de exibição do app (padrão: capitaliza o nome da pasta)
 
 **O que faz:**
+
 1. ✅ Cria arquivos do plugin localmente
 2. ✅ Builda automaticamente (gera schema.json)
 3. ✅ Registra o app no sistema via API
@@ -180,6 +198,7 @@ appecom plugin:create youtube-embed --name "YouTube Video Embed"
 5. ❌ Se falhar: rollback completo (deleta pastas criadas)
 
 **Arquivos criados em `plugins/youtube-embed/`:**
+
 - `props.ts` - Interface TypeScript (schema)
 - `server.ts` - Função SSR (render)
 - `client.ts` - Função hydration (interatividade)
@@ -187,6 +206,7 @@ appecom plugin:create youtube-embed --name "YouTube Video Embed"
 - `manifest.json` - Metadados do plugin (com serviceId do sistema)
 
 **⚠️ Requisitos:**
+
 - `.env` configurado com `APPECOM_STOREID` e `APPECOM_SECRET`
 - Plugin com mesmo `type` não pode existir para a mesma integração
 
@@ -195,11 +215,13 @@ appecom plugin:create youtube-embed --name "YouTube Video Embed"
 Deleta plugin do sistema e remove arquivos locais.
 
 **Exemplo:**
+
 ```bash
 appecom plugin:delete youtube-embed
 ```
 
 **O que faz:**
+
 1. ✅ Lê `serviceId` do `manifest.json`
 2. ✅ Deleta app do sistema via API
 3. ✅ Remove pasta `plugins/{nome}/`
@@ -207,12 +229,14 @@ appecom plugin:delete youtube-embed
 5. ❌ Se falhar: mantém arquivos locais (segurança)
 
 **⚠️ Atenção:**
+
 - **Ação irreversível** - deleta permanentemente do sistema
 - Requer `serviceId` no manifest.json
 - Se falhar no sistema, arquivos locais NÃO são deletados
 - Para deletar apenas arquivos locais, remova as pastas manualmente
 
 **⚠️ Requisitos:**
+
 - Plugin registrado no sistema (com `serviceId` no manifest.json)
 - Credenciais válidas no `.env`
 
@@ -221,16 +245,19 @@ appecom plugin:delete youtube-embed
 Compila plugins para produção.
 
 **Compilar todos os plugins:**
+
 ```bash
 appecom plugin:build
 ```
 
 **Compilar um plugin específico:**
+
 ```bash
 appecom plugin:build banner-hero
 ```
 
 **Output gerado em `dist/{plugin-name}/`:**
+
 - `server.js` - Bundle ESM para renderização server-side
 - `client.js` - Bundle ESM para hidratação no browser
 - `style.css` - CSS compilado com isolamento automático (prefix `.appecom-{plugin}`)
@@ -239,9 +266,11 @@ appecom plugin:build banner-hero
 - `props.ts` - Interface TypeScript (referência)
 
 **Além disso, gera:**
+
 - `dist/plugins-registry.json` - Mapa de todos os plugins disponíveis
 
 **Importante para loaders**:
+
 - A fonte de verdade de loaders deve ser o `props.ts`.
 - Evite editar `schema.json` manualmente para botões loader.
 - O build ja aplica as tags JSDoc de loader no schema final.
@@ -253,11 +282,13 @@ appecom plugin:build banner-hero
 Inicia watch mode para desenvolvimento com auto-rebuild.
 
 **Exemplo:**
+
 ```bash
 appecom watch
 ```
 
 **Features:**
+
 - 👀 Monitora mudanças em `plugins/`
 - 🔨 Auto-rebuild quando arquivos mudam (debounce 500ms)
 - ✨ Auto-scaffold quando cria pasta vazia
@@ -269,16 +300,19 @@ appecom watch
 Gera preview do plugin e abre no browser.
 
 **Exemplo:**
+
 ```bash
 appecom plugin:preview banner-hero
 ```
 
 **Com watch mode:**
+
 ```bash
 appecom plugin:preview banner-hero --watch
 ```
 
 **O que faz:**
+
 1. ✅ Build do plugin (se necessário)
 2. ✅ Gera props de exemplo do `schema.json`
 3. ✅ Executa SSR localmente (Node.js)
@@ -293,16 +327,19 @@ appecom plugin:preview banner-hero --watch
 Gera `schema.json` a partir da interface TypeScript em `props.ts`.
 
 **Exemplo:**
+
 ```bash
 appecom scheme:generate banner-hero
 ```
 
 **O que faz:**
+
 1. ✅ Lê `plugins/{plugin}/props.ts`
 2. ✅ Gera `plugins/{plugin}/schema.json`
 3. ✅ Copia para `dist/{plugin}/schema.json` (se dist existir)
 
 **Quando usar:**
+
 - Após modificar `props.ts` e querer atualizar o schema
 - Antes de fazer upload para o sistema
 
@@ -311,20 +348,24 @@ appecom scheme:generate banner-hero
 Baixa o schema atual do sistema (com modificações feitas no painel).
 
 **Exemplo:**
+
 ```bash
 appecom scheme:download banner-hero
 ```
 
 **O que faz:**
+
 1. ✅ Busca schema do sistema via API (usando `serviceId` do manifest)
 2. ✅ Salva em `plugins/{plugin}/schema.json`
 3. ✅ Copia para `dist/{plugin}/schema.json` (se dist existir)
 
 **Quando usar:**
+
 - Após modificar props no painel administrativo
 - Para sincronizar schema do sistema com o local
 
 **⚠️ Requisitos:**
+
 - Plugin registrado no sistema (com `serviceId` no manifest.json)
 
 ### `appecom scheme:upload <plugin-name>`
@@ -332,24 +373,29 @@ appecom scheme:download banner-hero
 Envia o schema local para o sistema.
 
 **Exemplo:**
+
 ```bash
 appecom scheme:upload banner-hero
 ```
 
 **O que faz:**
+
 1. ✅ Lê `plugins/{plugin}/schema.json`
 2. ✅ Envia para sistema via API (usando `serviceId` do manifest)
 3. ✅ Atualiza schema no painel administrativo
 
 **Quando usar:**
+
 - Após gerar novo schema com `scheme:generate`
 - Para sincronizar alterações locais com o sistema
 
 **⚠️ Requisitos:**
+
 - Plugin registrado no sistema (com `serviceId` no manifest.json)
 - `schema.json` existente no plugin
 
 **💡 Workflow completo:**
+
 ```bash
 # 1. Editar props.ts
 # 2. Gerar novo schema
@@ -371,11 +417,13 @@ appecom scheme:download my-plugin
 Faz deploy do plugin para o sistema com controle automático de versão.
 
 **Exemplo básico:**
+
 ```bash
 appecom plugin:deploy reviews
 ```
 
 **Deploy com force (sobrescrever versão existente):**
+
 ```bash
 appecom plugin:deploy reviews --force
 # ou
@@ -383,9 +431,11 @@ appecom plugin:deploy reviews -f
 ```
 
 **Opções:**
+
 - `-f, --force` - Força o deploy, sobrescrevendo a versão existente (útil em desenvolvimento)
 
 **O que faz:**
+
 1. ✅ Lê `version` do `manifest.json`
 2. ✅ Cria pacote do plugin
 3. ✅ Faz upload para o sistema
@@ -393,6 +443,7 @@ appecom plugin:deploy reviews -f
 5. ✅ Limpa arquivos temporários
 
 **Exemplo de saída:**
+
 ```
 🚀 Deploying plugin: reviews
 
@@ -420,15 +471,18 @@ appecom plugin:deploy reviews -f
 ```
 
 **⚠️ Requisitos:**
+
 - Plugin já buildado (`appecom plugin:build <plugin-name>`)
 - Credenciais válidas no `.env` (`APPECOM_STOREID` e `APPECOM_SECRET`)
 
 **⚠️ Notas:**
+
 - **Sem --force**: Não pode fazer deploy da mesma versão duas vezes (precisa incrementar no manifest.json)
 - **Com --force**: Sobrescreve a versão existente (útil durante desenvolvimento)
 - Em produção, sempre incremente a versão ao invés de usar --force
 
 **Workflow recomendado (Desenvolvimento):**
+
 ```bash
 # 1. Editar plugin
 # 2. Build
@@ -439,6 +493,7 @@ appecom plugin:deploy reviews --force
 ```
 
 **Workflow recomendado (Produção):**
+
 ```bash
 # 1. Editar plugin
 # 2. Atualizar version no manifest.json (ex: 1.0.0 → 1.0.1)
@@ -486,12 +541,12 @@ Os plugins usam uma arquitetura híbrida para melhor performance:
 Roda no **sistema (Node.js)** e retorna HTML string:
 
 ```typescript
-import { Props } from "./props"
+import { Props } from "./props";
 
 export async function render(props: Props): Promise<string> {
   // Pode fazer fetch de APIs, acessar banco, etc.
-  const data = await fetch('https://api.example.com/data')
-  
+  const data = await fetch("https://api.example.com/data");
+
   return `
     <div class="appecom-hero-banner" data-plugin="hero-banner">
       <div class="hero-banner">
@@ -499,11 +554,12 @@ export async function render(props: Props): Promise<string> {
         <img src="${props.imageUrl}" alt="${props.title}" />
       </div>
     </div>
-  `
+  `;
 }
 ```
 
 **⚠️ Estrutura obrigatória**:
+
 - **Wrapper externo**: `<div class="appecom-{plugin}">` (isolamento CSS)
 - **Container interno**: `<div class="{plugin}">` (seus estilos)
 
@@ -512,50 +568,52 @@ export async function render(props: Props): Promise<string> {
 Roda no **browser** e adiciona interatividade:
 
 ```typescript
-import { Props } from "./props"
+import { Props } from "./props";
 
 export function hydrate(element: HTMLElement, props: Props) {
   // element = <div class="appecom-hero-banner">
-  
+
   // Buscar elementos dentro do plugin
-  const title = element.querySelector('.hero-banner__title')
-  const img = element.querySelector('img')
-  
+  const title = element.querySelector(".hero-banner__title");
+  const img = element.querySelector("img");
+
   // Adicionar event listeners
-  img?.addEventListener('click', () => {
-    alert(`Clicked: ${props.title}`)
-  })
-  
+  img?.addEventListener("click", () => {
+    alert(`Clicked: ${props.title}`);
+  });
+
   // Adicionar animações, interatividade, etc.
 
   // Dispatch custom event after hydration (ALTAMENTE RECOMENDADO)
-  const event = new CustomEvent('appecom:plugin:hydrated', {
-    detail: { pluginName: 'hero-banner', element, props },
+  const event = new CustomEvent("appecom:plugin:hydrated", {
+    detail: { pluginName: "hero-banner", element, props },
     bubbles: true,
-    cancelable: false
-  })
-  element.dispatchEvent(event)
+    cancelable: false,
+  });
+  element.dispatchEvent(event);
 }
 ```
 
 **Notas importantes:**
+
 - O `element` passado é o wrapper `.appecom-{plugin}`, use `querySelector` para acessar elementos internos
 - **⚠️ ALTAMENTE RECOMENDADO**: Sempre dispare o evento `appecom:plugin:hydrated` no final do `hydrate()`
 - Este evento permite que código externo escute e interaja com o plugin após a hidratação
 - O evento inclui `pluginName`, `element` e `props` no `detail`
 
 **Exemplo de uso externo:**
+
 ```typescript
 // Escutar quando qualquer plugin é hidratado
-document.addEventListener('appecom:plugin:hydrated', (e: CustomEvent) => {
-  const { pluginName, element, props } = e.detail
-  console.log(`Plugin ${pluginName} hydrated!`, element, props)
-  
+document.addEventListener("appecom:plugin:hydrated", (e: CustomEvent) => {
+  const { pluginName, element, props } = e.detail;
+  console.log(`Plugin ${pluginName} hydrated!`, element, props);
+
   // Fazer algo específico com o plugin
-  if (pluginName === 'hero-banner') {
+  if (pluginName === "hero-banner") {
     // Adicionar analytics, modificar comportamento, etc.
   }
-})
+});
 ```
 
 ### 🛡️ CSS Isolation (Isolamento Automático)
@@ -563,6 +621,7 @@ document.addEventListener('appecom:plugin:hydrated', (e: CustomEvent) => {
 Todos os estilos recebem **prefix automático** para evitar conflitos:
 
 **Você escreve (`style.scss`):**
+
 ```scss
 .container {
   padding: 2rem;
@@ -574,6 +633,7 @@ Todos os estilos recebem **prefix automático** para evitar conflitos:
 ```
 
 **O build gera (`style.css`):**
+
 ```css
 .appecom-hero-banner .container {
   padding: 2rem;
@@ -598,14 +658,14 @@ export interface Props {
    * @description Texto principal exibido no banner
    * @default "Bem-vindo"
    */
-  title: string
+  title: string;
 
   /**
    * URL da imagem
    * @title Imagem
    * @format uri
    */
-  imageUrl: string
+  imageUrl: string;
 
   /**
    * Altura do banner
@@ -615,15 +675,15 @@ export interface Props {
    * @default 400
    * @TJS-type integer
    */
-  height: number
-  
+  height: number;
+
   /**
    * Mostrar ou esconder o banner
    * @title Ativo
    * @description Controla a visibilidade do banner
    * @default true
    */
-  isActive: boolean
+  isActive: boolean;
 }
 ```
 
@@ -655,6 +715,7 @@ O build gera automaticamente `dist/plugins-registry.json` que mapeia todos os pl
 Cada plugin possui seu próprio `manifest.json` em **dois locais**:
 
 **Source** (`plugins/{plugin}/manifest.json`):
+
 ```json
 {
   "serviceId": "123",
@@ -669,14 +730,17 @@ Cada plugin possui seu próprio `manifest.json` em **dois locais**:
 ```
 
 **Build** (`dist/{plugin}/manifest.json`):
+
 - Copiado automaticamente do source durante o build
 - Preserva `serviceId` e outras customizações
 
 **Diferença do Registry**:
+
 - **Registry**: Paths absolutos (`/dist/...`) - para listar todos os plugins
 - **Manifest**: Paths relativos (`./...`) - para carregar plugin isoladamente
 
 **Benefícios**:
+
 - ✅ Plugin auto-contido (copie apenas a pasta `dist/{plugin}`)
 - ✅ Editável no source (`plugins/{plugin}/manifest.json`)
 - ✅ Sincronizado com sistema (via `serviceId`)
@@ -701,9 +765,14 @@ Cada plugin possui seu próprio `manifest.json` em **dois locais**:
 - **[Guia de Props](PROPS-GUIDE.md)** 📝 - Documentação completa sobre como criar e configurar props para plugins
   - Anotações JSDoc suportadas (@title, @description, @default, @format, etc.)
   - Tipos de dados (string, number, boolean, enum, arrays, objetos)
-  - Formatos especiais (color, date, imagepicker)
+  - Formatos especiais (color, date, textarea, imagepicker, videopicker, richtext)
+  - Rich text para conteúdo editorial e exemplos de artigos em arrays tipados
   - Estruturas complexas e validações
   - Exemplos práticos e boas práticas
+
+- **[Catálogo de Componentes](COMPONENT-CATALOG.md)** 📚 - Lista gerada de todas as interfaces, campos e opções declarados nos `props.ts` ativos de plugins e temas.
+  - Atualize com `npm run docs:catalog` depois de alterar um `props.ts`.
+  - O catálogo ignora diretórios de build, arquivos de backup e fontes que não sejam `props.ts`.
 
 - **[Manifesto de Plugin](PLUGIN-MANIFEST.md)** 📦 - Estrutura e configuração do manifest.json
   - Campos obrigatórios e opcionais

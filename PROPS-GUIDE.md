@@ -368,6 +368,109 @@ Exibe um seletor de imagens com upload.
 imagemFundo: string
 ```
 
+### Video Picker (`@format videopicker`)
+
+Exibe upload de vídeo MP4. O arquivo é validado no servidor e pode ter até 20 MB.
+
+```typescript
+/**
+ * @title Vídeo do produto
+ * @format videopicker
+ */
+video: string
+```
+
+### Textarea (`@format textarea`)
+
+Exibe um campo de texto multilinha, sem formatação HTML.
+
+```typescript
+/** @title Resumo */
+/** @format textarea */
+resumo: string
+```
+
+### Rich text (`@format richtext`)
+
+Exibe o `RichTextEditor` existente no editor do painel. O valor salvo é uma string HTML sanitizada; o plugin ou tema decide como renderizá-la. O editor oferece negrito, itálico, tachado, títulos, listas, citação e links. Nos editores de plugin e tema, também permite enviar imagens inline para o R2 (JPEG, PNG, WebP ou GIF, até 5 MB).
+
+Use esse campo em um objeto ou array tipado quando quiser modelar artigos, páginas ou outros conteúdos editoriais. O SDK não cria um CMS nem define campos como slug ou autor: o desenvolvedor define essa estrutura em `props.ts`.
+
+```typescript
+export interface BlogPost {
+  /**
+   * @title Título
+   */
+  title: string
+
+  /**
+   * @title Resumo
+   * @format textarea
+   */
+  summary: string
+
+  /**
+   * @title Capa
+   * @format imagepicker
+   */
+  cover: string
+
+  /**
+   * @title Conteúdo do artigo
+   * @format richtext
+   */
+  body: string
+}
+
+export interface Props {
+  /**
+   * @title Artigos
+   */
+  posts: BlogPost[]
+}
+```
+
+Para temas, coloque os valores iniciais dos artigos em `clean-scheme.json`; o painel usa esse arquivo como configuração inicial da loja. Para plugins, defina os valores iniciais com `@default` quando aplicável.
+
+Formatos especiais reconhecidos pelo painel: `color`, `date`, `textarea`, `imagepicker`, `videopicker` e `richtext`. Campos sem formato especial usam controles de texto, número, booleano, enumeração ou estrutura conforme o tipo TypeScript.
+
+Uploads de imagem aceitam JPEG, PNG, WebP e GIF até 5 MB. Uploads de vídeo aceitam MP4 até 20 MB. O servidor verifica o conteúdo enviado e só aceita arquivos da própria conta e instalação na exclusão.
+
+### Widgets de tema
+
+Os metadados abaixo controlam a apresentação do schema de tema no painel:
+
+- `@uiHidden true`: oculta um campo interno do formulário.
+- `@uiOrder 10`: define a ordem do campo ou seção.
+- `@uiWidget component-manager`: apresenta as propriedades como componentes globais gerenciáveis.
+- `@uiWidget variants` junto com `@uiSelector caminho.do.seletor`: mostra variantes e exibe as opções da variante selecionada.
+- `@uiSelector caminho`: indica qual propriedade escolhe uma variante.
+- `@uiItemTitle campo`: em uma propriedade do tipo lista, define qual campo do item é usado como título na lista do painel (veja abaixo).
+
+#### Título dos itens de lista (`@uiItemTitle`)
+
+No painel, cada item de uma lista aparece como `1. Título` (com miniatura quando o item tem uma imagem). Sem configuração, o painel escolhe o título sozinho: o primeiro campo de texto legível entre `title`, `titulo`, `name`, `nome`, `label`, `headline`, `text`, `texto`, `message`, `question`, `description` (e variações), ou o primeiro texto que não seja URL de imagem/link. Se nada servir, mostra "Item sem título".
+
+Quando a detecção automática escolher o campo errado, indique o campo na **propriedade da lista**:
+
+```ts
+export interface Props {
+  /**
+   * Banners do carrossel
+   * @uiItemTitle headline
+   */
+  banners: Array<{ headline: string; link: string; image: string }>;
+}
+```
+
+Regras:
+- O valor é o nome de um campo do item (não um caminho). Em listas de textos simples (`string[]`) não é necessário.
+- Vale para temas e plugins, inclusive listas dentro de itens.
+- HTML é removido e textos longos são cortados no painel; o valor salvo não muda.
+- Depois de alterar, rode `appecom scheme:generate <plugin>` e `scheme:upload` (ou `theme:publish`).
+
+O catálogo completo das props e componentes ativos, incluindo seus tipos, opções, formatos e metadados, fica em [COMPONENT-CATALOG.md](COMPONENT-CATALOG.md). Regenere depois de mudar `props.ts` com `npm run docs:catalog`.
+
 ---
 
 ## Estruturas Complexas
