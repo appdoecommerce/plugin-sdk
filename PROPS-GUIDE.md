@@ -436,6 +436,15 @@ Formatos especiais reconhecidos pelo painel: `color`, `date`, `textarea`, `image
 
 Uploads de imagem aceitam JPEG, PNG, WebP e GIF até 5 MB. Uploads de vídeo aceitam MP4 até 20 MB. O servidor verifica o conteúdo enviado e só aceita arquivos da própria conta e instalação na exclusão.
 
+### Atualizando um tema já instalado
+
+Ao testar ou atualizar uma versão, o painel mescla o `clean-scheme.json` com a configuração salva da loja:
+
+- O padrão do `clean-scheme.json` **nunca sobrescreve** o que o lojista preencheu (imagens, vídeos, textos), nem quando o padrão é `null`. Mesmo assim, prefira `""` (ou um valor neutro) a `null` em campos de mídia.
+- Campos novos entram com o padrão; itens de listas já salvas recebem as chaves novas, sem perder os valores atuais. O primeiro item da lista no `clean-scheme.json` é o modelo para os campos novos.
+- **Campos renomeados ou movidos não são migrados**: o valor antigo (inclusive imagem) é descartado. Evite renomear campos em uso; se precisar, migre o valor manualmente.
+- Republicar a **mesma versão** regrava o padrão no lugar. Para mudar defaults de forma previsível, publique uma versão nova.
+
 ### Widgets de tema
 
 Os metadados abaixo controlam a apresentação do schema de tema no painel:
