@@ -1,73 +1,73 @@
 {
-  "name": "@appdoecommerce/plugin-sdk",
-  "version": "1.0.0",
-  "description": "AppDoEcommerce Plugin SDK - Developer toolkit for creating and managing plugins",
-  "type": "module",
-  "bin": {
-    "appecom": "./dist/cli.js"
-  },
-  "main": "./dist/cli.js",
-  "files": [
-    "dist",
-    "README.md",
-    "PROPS-GUIDE.md",
-    "COMPONENT-CATALOG.md",
-    "CONTRIBUTING.md",
-    "LICENSE"
-  ],
-  "publishConfig": {
-    "access": "public"
-  },
-  "scripts": {
-    "build": "tsc -p src/tsconfig.json",
-    "dev": "tsx src/cli.ts",
-    "docs:catalog": "node scripts/generate-component-catalog.mjs",
-    "prepublishOnly": "npm run build",
-    "clean": "rimraf dist"
-  },
-  "keywords": [
-    "appdoecommerce",
-    "plugin",
-    "sdk",
-    "cli",
-    "developer-kit",
-    "plugin-development",
-    "ecommerce",
-    "typescript"
-  ],
-  "author": "AppDoEcommerce",
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/appdoecommerce/plugin-sdk.git"
-  },
-  "bugs": {
-    "url": "https://github.com/appdoecommerce/plugin-sdk/issues"
-  },
-  "homepage": "https://github.com/appdoecommerce/plugin-sdk#readme",
-  "engines": {
-    "node": ">=18.0.0"
-  },
-  "dependencies": {
-    "archiver": "^7.0.1",
-    "chokidar": "^5.0.0",
-    "commander": "^12.0.0",
-    "dotenv": "^17.3.1",
-    "esbuild": "^0.27.3",
-    "form-data": "^4.0.0",
-    "node-fetch": "^3.3.2",
-    "preact-render-to-string": "^6.6.6",
-    "sass": "^1.98.0",
-    "typescript-json-schema": "^0.67.1"
-  },
-  "devDependencies": {
-    "@types/archiver": "^6.0.2",
-    "@types/form-data": "^2.5.0",
-    "@types/node": "^20.11.0",
-    "open": "^11.0.0",
-    "postcss": "^8.5.8",
-    "ts-node": "^10.9.2",
-    "tsx": "^4.7.0",
-    "typescript": "^5.9.3"
-  }
+    "name": "@appdoecommerce/plugin-sdk",
+    "version": "1.3.1",
+    "description": "AppDoEcommerce Plugin SDK - Developer toolkit for creating and managing plugins",
+    "type": "module",
+    "bin": {
+        "appecom": "dist/cli.js"
+    },
+    "main": "./dist/cli.js",
+    "files": [
+        "dist",
+        "README.md",
+        "PROPS-GUIDE.md",
+        "COMPONENT-CATALOG.md",
+        "CONTRIBUTING.md",
+        "LICENSE"
+    ],
+    "publishConfig": {
+        "access": "public"
+    },
+    "scripts": {
+        "build": "tsc -p src/tsconfig.json",
+        "dev": "tsx src/cli.ts",
+        "docs:catalog": "node scripts/generate-component-catalog.mjs",
+        "prepublishOnly": "npm run build",
+        "clean": "rimraf dist"
+    },
+    "keywords": [
+        "appdoecommerce",
+        "plugin",
+        "sdk",
+        "cli",
+        "developer-kit",
+        "plugin-development",
+        "ecommerce",
+        "typescript"
+    ],
+    "author": "AppDoEcommerce",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/appdoecommerce/plugin-sdk.git"
+    },
+    "bugs": {
+        "url": "https://github.com/appdoecommerce/plugin-sdk/issues"
+    },
+    "homepage": "https://github.com/appdoecommerce/plugin-sdk#readme",
+    "engines": {
+        "node": ">=18.0.0"
+    },
+    "dependencies": {
+        "archiver": "^7.0.1",
+        "chokidar": "^5.0.0",
+        "commander": "^12.0.0",
+        "dotenv": "^17.3.1",
+        "esbuild": "^0.27.3",
+        "form-data": "^4.0.0",
+        "node-fetch": "^3.3.2",
+        "open": "^11.0.0",
+        "postcss": "^8.5.8",
+        "preact-render-to-string": "^6.6.6",
+        "sass": "^1.98.0",
+        "typescript": "^5.9.3",
+        "typescript-json-schema": "^0.67.1"
+    },
+    "devDependencies": {
+        "@types/archiver": "^6.0.2",
+        "@types/form-data": "^2.5.0",
+        "@types/node": "^20.11.0",
+        "ts-node": "^10.9.2",
+        "tsx": "^4.7.0"
+    }
 }

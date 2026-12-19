@@ -1,5 +1,25 @@
 # Changelog - Plugin System
 
+## [1.3.1] - 2026-12-18
+
+### 🐛 Fixed
+- `postcss`, `open` e `typescript` movidos para `dependencies` (o CLI instalado via `npm i -g` falhava com `Cannot find package 'postcss'`)
+- Campo `bin` normalizado (`dist/cli.js`) para o npm não remover o executável `appecom`
+
+## [1.3.0] - 2026-12-18
+
+### ✨ Added
+- **Comandos de tema**: `theme:create`, `theme:build` e `theme:publish` (theme builder)
+- **Suporte a `@uiItemTitle`** para definir o título de itens de lista no painel
+- **Catálogo de componentes** (`COMPONENT-CATALOG.md`) e script `npm run docs:catalog`
+- Documentação de como o painel preserva a configuração ao atualizar um tema
+
+### 📝 Changed
+- Ajustes na API do SDK
+- `.env*` ignorados no git (mantém apenas `.env.example`)
+
+### 🐛 Fixed
+- CLI publicado no npm estava desatualizado (1.0.0, sem `plugin:create`/`plugin:deploy`); esta versão sincroniza o npm com o código atual
 ## [1.2.0] - 2026-03-29
 
 ### ✨ Added
