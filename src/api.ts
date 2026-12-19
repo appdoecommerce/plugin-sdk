@@ -20,7 +20,7 @@ function resolvePluginServerUrl(): string {
   const envNode = process.env.NODE_ENV
   const isDev = envNode !== "production"
   const configured = process.env.APPECOM_PLUGIN_SERVER_URL?.trim()
-  const fallback = isDev ? "http://localhost:4000/" : "https://v2-plugins.appdoecommerce.com.br/"
+  const fallback = isDev ? "http://localhost:4000/" : "https://plugins-server.appdoecommerce.com.br/"
   return normalizeBaseUrl(configured || fallback)
 }
 
